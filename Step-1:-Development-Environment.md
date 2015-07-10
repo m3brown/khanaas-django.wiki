@@ -23,4 +23,4 @@ git clone https://github.com/m3brown/khanaas-django.git
  - This will load a lightweight Ubuntu Linux virtual machine with no GUI.  We will interact with it via command line actions.
  - If you don't use khanaas-django.box from the previous step, this step will also download Django, PostgreSQL, and other requirements.
 
-**When `vagrant up` is complete, you're ready to start working on [[Step 2: Creating a New Project]].**
+**When `vagrant up` is complete, you're ready to start [[Step 2: Creating a New Project]].**
