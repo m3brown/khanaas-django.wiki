@@ -26,26 +26,26 @@ DATABASES = {
 }
 ```
 
-1. Place the following at the bottom of khanaas/settings.py
+2. Place the following at the bottom of khanaas/settings.py
 
 ```python
 from khanaas.local_settings import *
 ```
 
-1. Initialize the Django database tables
+3. Initialize the Django database tables
 
 ```shell
 vagrant ssh -c './manage.py migrate'
 ```
 
-1. Create a superuser account for yourself
+4. Create a superuser account for yourself
 
 ```shell
 # You will be prompted for a username, email, and password
 vagrant ssh -c './manage.py createsuperuser'
 ```
 
-1. Check out the database via postgresql shell
+5. Check out the database via postgresql shell
   - Activate the shell with `vagrant ssh -c './manage.py dbshell'`
     - `manage.py dbshell` is effectively shorthand for `psql -U khan -d khanaas`
   - Show a list of the tables in the database: `\dt`
