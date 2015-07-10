@@ -15,37 +15,37 @@ As this project was created from scratch, we need to do some administrative task
 
 1. Create `./khanaas/local_settings.py` and paste the following database settings: 
 
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'khanaas',
-        'USER': 'khan',
-        'PASSWORD': '', # no password needed for dev
+    ```python
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'NAME': 'khanaas',
+            'USER': 'khan',
+            'PASSWORD': '', # no password needed for dev
+        }
     }
-}
-```
+    ```
 
-2. Place the following at the bottom of khanaas/settings.py
+1. Place the following at the bottom of khanaas/settings.py
 
-```python
-from khanaas.local_settings import *
-```
+    ```python
+    from khanaas.local_settings import *
+    ```
 
-3. Initialize the Django database tables
+1. Initialize the Django database tables
 
-```shell
-vagrant ssh -c './manage.py migrate'
-```
+    ```shell
+    vagrant ssh -c './manage.py migrate'
+    ```
 
-4. Create a superuser account for yourself
+1. Create a superuser account for yourself
 
-```shell
-# You will be prompted for a username, email, and password
-vagrant ssh -c './manage.py createsuperuser'
-```
+    ```shell
+    # You will be prompted for a username, email, and password
+    vagrant ssh -c './manage.py createsuperuser'
+    ```
 
-5. Check out the database via postgresql shell
+1. Check out the database via postgresql shell
    - Activate the shell with `vagrant ssh -c './manage.py dbshell'`
      - `manage.py dbshell` is effectively shorthand for `psql -U khan -d khanaas`
    - Show a list of the tables in the database: `\dt`
