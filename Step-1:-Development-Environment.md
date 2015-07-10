@@ -9,6 +9,7 @@ Vagrant is a tool for controlling virtual machines.  For instance, we'll be usin
 1. Clone this repository `git clone https://github.com/m3brown/khanaas-django.git`
 1. OPTIONAL: For the TechTalkDC Meetup, we'll have flash drives with a Vagrant image.  If you didn't set up your development environment before the Meetup, copying this file will be a lot faster than downloading 700MB from wifi.
  - After downloading the box, activate it with:
+
     ```
     vagrant box add --name khanaas-django /path/to/file/khanaas-django.box
     ```
