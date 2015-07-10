@@ -1,6 +1,6 @@
-#### Create simple API views
-Create an html template, view and url that display a phrase on the page
- - Create an html template by creating `api/templates/api/khanaas_template.html` and add the following code:
+In this activity, we're going to implement the API to display a given phrase on top of the Kirk image.  This will involve creating a view and url similar to the hello world page, plus a new feature: html templates.
+
+1. Create an html template by creating `api/templates/api/khanaas_template.html` and add the following code:
 
     ```html
     <html>
@@ -15,9 +15,9 @@ Create an html template, view and url that display a phrase on the page
     </html>
     ```
 
-    * NOTE: Django combines the templates directories from all apps into one namespace.  As a result, it is considered good practice to create an `<appname>` directory inside your templates directory to ensure there is not a naming conflict with templates in another Django app.
+    - The template expects two input variables: `img_url` and `phrase`
            
- - Add the following code to `api/views.py` to render the template in the previous step:
+1. Add the following code to `api/views.py` to render the template in the previous step:
 
     ```python
     def kirk_view(request, input_phrase):
@@ -28,19 +28,19 @@ Create an html template, view and url that display a phrase on the page
                     'phrase': input_phrase + (last_char * 5)
                   }
 
-        # render() creates an HTTP Response using the template (2nd argument) and the
-        # context (3rd argument) providing variables for the template
+        # render() creates an HTTP Response using the template (2nd argument)
+        # and the variables provided by the context (3rd argument)
         return render(request, 'api/khanaas_template.html', context)
     ```
 
- - Add the following url path to the urlpatterns in `api/urls.py`:
+1. Add the following url path to the urlpatterns in `api/urls.py`:
      
-    ```
-    url(r'^kirk/(?P<input_phrase>[\w]+)$', 'kirk_view'),
+    ```python
+    url(r'^kirk/(?P<input_phrase>[a-zA-Z]+)$', 'kirk_view'),
     ```
 
-    - kirk_view is the name of the function to call in views.py
-    - <input_phrase> is the name of the parameter passed to the kirk_view function
-    - [\w]+ is regex for input_phrase, requiring that the value be one or more 'word' (i.e. alphanumeric) characters
+    - `kirk_view` is the name of the function to call in views.py
+    - `<input_phrase>` is the name of the parameter passed to the kirk_view function
+    - `[a-zA-Z]+` is regex validation for input_phrase, requiring that the value be one or more alphabetical character
 
- - Congratulations, you've implemented KhanAAS! Try out the api endpoint with your name: http://localhost:8000/kirk/<yournamehere>
+**Congratulations, you've implemented KhanAAS! Try out the api endpoint with your name: [[http://localhost:8000/kirk/yourphrasehere]]**
