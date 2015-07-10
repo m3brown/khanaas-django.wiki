@@ -13,7 +13,7 @@ vagrant ssh -c 'django-admin startproject khanaas .'
 
 As this project was created from scratch, we need to do some administrative tasks: Wire our project up to the PostgreSQL database, and create an admin user.
 
-1. Create `./khanaas/local_settings.py` and paste the following database settings: 
+1. Create `khanaas/local_settings.py` and paste the following database settings: 
 
     ```python
     DATABASES = {
