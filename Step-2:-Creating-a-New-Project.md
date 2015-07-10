@@ -59,9 +59,9 @@ Now that we've configured our Django project, let's start it up and see how it w
 1. Open up a new terminal window and run `vagrant ssh -c './manage.py runserver 0.0.0.0:8000'`
    - Leave this running in the background for the remainder of the project
 1. You can test the app on your local computer by visiting [[http://localhost:8000]]
-1. You can view the admin interface by visiting http://localhost:8000/admin
+1. You can view the admin interface by visiting [[http://localhost:8000/admin]]
    - Notice you can view **and edit** records in the database
-   - Try adding your first and last name to your user account: http://localhost:8000/admin/auth/user/1
+   - Try adding your first and last name to your user account: [[http://localhost:8000/admin/auth/user/1]]
      - Note: The save button is annoying in the bottom right corner of the page.
 
 ### Create an API App
@@ -95,4 +95,4 @@ Let's create a simple Hello World page just to get a real page working
                           )
     ```
 
-1. View the page at http://localhost:8000/hello
+1. View the page at [[http://localhost:8000/hello]]
