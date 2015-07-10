@@ -97,4 +97,4 @@ Let's create a simple Hello World page just to get a real page working
 
 1. View the page at [[http://localhost:8000/hello]]
 
-Once you get your hello world page working, you're ready to continue to [[Step 3: Implementing the KhanAAS page]]
+#### Once you get your hello world page working, you're ready to continue to [[Step 3: Implementing the KhanAAS page]]
