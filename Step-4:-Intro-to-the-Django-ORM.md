@@ -65,4 +65,4 @@ Django has a very easy to use ORM for interfacing with the database.  In this ac
 
 - The kirk URL should work the same as it did before, test it out: http://localhost:8000/kirk/yourphrasehere
 - Once you get kirk working, using the Django admin console to add a page for Spock (http://localhost:8000/spock/yourphrasehere)
-  - Image
+  - Image URL for Spock: http://khanaas.com/images/spock.jpg
