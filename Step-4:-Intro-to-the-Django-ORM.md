@@ -74,7 +74,7 @@ Now that you have kirk's information available in your database, let's rewrite o
 
     ```python
     # The new URL has two regex variables to catch: 'input_character' and 'input_phrase'
-    url(r'^(?P<input_character>[a-zA-Z]+)/(?P<input_phrase>[a-zA-Z]+)$', 'get_character_view'),
+    url(r'^(?P<input_character>[\w]+)/(?P<input_phrase>[\w]+)$', 'get_character_view'),
     ```
 
 1. The kirk URL should work the same as it did before, test it out: [[http://localhost:8000/kirk/yourphrasehere]]
