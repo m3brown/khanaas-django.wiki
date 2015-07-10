@@ -58,7 +58,7 @@ Now that we've configured our Django project, let's start it up and see how it w
 
 1. Open up a new terminal window and run `vagrant ssh -c './manage.py runserver 0.0.0.0:8000'`
    - Leave this running in the background for the remainder of the project
-1. You can test the app on your local computer by visiting http://localhost:8000
+1. You can test the app on your local computer by visiting [[http://localhost:8000]]
 1. You can view the admin interface by visiting http://localhost:8000/admin
    - Notice you can view **and edit** records in the database
    - Try adding your first and last name to your user account: http://localhost:8000/admin/auth/user/1
