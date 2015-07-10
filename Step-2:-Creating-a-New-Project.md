@@ -11,9 +11,10 @@ vagrant ssh -c 'django-admin startproject khanaas .'
 
 ### Configure the Django Project
 
-As this project was created from scratch, we need to do some administrative tasks: Wire our project up to the PostgreSQL database, and create an admin user
+As this project was created from scratch, we need to do some administrative tasks: Wire our project up to the PostgreSQL database, and create an admin user.
 
 1. Create `./khanaas/local_settings.py` and paste the following database settings: 
+
 ```python
 DATABASES = {
     'default': {
@@ -24,15 +25,19 @@ DATABASES = {
     }
 }
 ```
+
 1. Place the following at the bottom of khanaas/settings.py
+
 ```python
 from khanaas.local_settings import *
 ```
+
 1. Initialize the Django database tables
 
 ```shell
 vagrant ssh -c './manage.py migrate'
 ```
+
 1. Create a superuser account for yourself
 
 ```shell
