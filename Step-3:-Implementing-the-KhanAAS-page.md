@@ -36,11 +36,11 @@ In this activity, we're going to implement the API to display a given phrase on 
 1. Add the following url path to the urlpatterns in `api/urls.py`:
      
     ```python
-    url(r'^kirk/(?P<input_phrase>[a-zA-Z]+)$', 'kirk_view'),
+    url(r'^kirk/(?P<input_phrase>[\w]+)$', 'kirk_view'),
     ```
 
     - `kirk_view` is the name of the function to call in views.py
     - `<input_phrase>` is the name of the parameter passed to the kirk_view function
-    - `[a-zA-Z]+` is regex validation for input_phrase, requiring that the value be one or more alphabetical character
+    - `[\w]+` is regex validation for input_phrase, requiring that the value be one or more alphanumeric character
 
 **Congratulations, you've implemented KhanAAS! Try out the api endpoint with your name: [[http://localhost:8000/kirk/yourphrasehere]]**
