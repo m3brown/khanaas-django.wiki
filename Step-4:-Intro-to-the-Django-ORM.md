@@ -40,11 +40,11 @@ Django has a very easy to use [ORM](https://en.wikipedia.org/wiki/Object-relatio
     - Add the following code to 'api/admin.py' to activate our Character model in the Django admin console:
 
     ```python
-    from core.models import Character
+    from api.models import Character
     admin.site.register(Character)
     ```
 
-    - Reload the admin page, and note that 'Character' is now available for viewing and editing
+    - Reload the admin page, and note that 'Characters' is now available for viewing and editing
       - Create a 'kirk' character, and set the 'img_url' to 'http://khanaas.com/images/kirk.jpg'
 
 ### Implement a generic replacement for kirk_view()
