@@ -6,7 +6,10 @@
 
 ### Create a Django Project
  - Create a Django project.  The root of this repository will be our Django project root.
- - `vagrant ssh -c 'django-admin startproject khanaas .'`
+
+    ```python
+    vagrant ssh -c 'django-admin startproject khanaas .'`
+    ```
    - creates a new django environment in your shared directory
    - show that the changes are available from the host environment (mac, windows)
 
