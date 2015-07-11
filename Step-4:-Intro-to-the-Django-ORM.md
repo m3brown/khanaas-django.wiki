@@ -10,7 +10,7 @@ Django has a very easy to use [ORM](https://en.wikipedia.org/wiki/Object-relatio
 
     ```python
     class Character(models.Model):
-        name = models.CharField(max_length=50)
+        name = models.CharField(max_length=50, unique=True)
         img_url = models.CharField(max_length=100)
 
         # This tells Django Admin (and other things) how to display each object
