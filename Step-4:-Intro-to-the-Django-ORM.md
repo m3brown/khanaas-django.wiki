@@ -54,6 +54,10 @@ Now that you have kirk's information available in your database, let's rewrite o
 1. Add a generic implementation of kirk_view() to 'api/views.py':
 
     ```python
+    # Place these imports at the top of the file
+    from django.shortcuts import get_object_or_404
+    from api.models import Character
+
     # This should look similar to kirk_view(), but it also takes the parameter 'input_character'
     def get_character_view(request, input_character, input_phrase):
         # Get the character from the database by 'name' ('__iexact' means case insensitive)
@@ -67,7 +71,7 @@ Now that you have kirk's information available in your database, let's rewrite o
             'img_url': character_obj.img_url
         }
 
-        return render(request, 'khanaas.html', context)
+        return render(request, 'api/khanaas_template.html', context)
     ```
 
 1. In 'api/urls.py', comment out the URL path for `kirk_view` and replace with the following for our new `character_view`:
