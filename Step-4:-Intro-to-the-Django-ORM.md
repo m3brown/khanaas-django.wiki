@@ -70,7 +70,7 @@ Now that you have kirk's information available in your database, let's rewrite o
         return render(request, 'khanaas.html', context)
     ```
 
-1. Adjust the URL path in 'api/urls.py' to point to `get_character_view()` instead of `kirk_view()`:
+1. In 'api/urls.py', comment out the URL path for `kirk_view` and replace with the following for our new `character_view`:
 
     ```python
     # The new URL has two regex variables to catch: 'input_character' and 'input_phrase'
