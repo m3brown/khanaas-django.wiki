@@ -94,46 +94,10 @@ Our last activity is to track how many times the different Character pages have 
 
 1. You should now be able to view the overview page at [[http://localhost:8000/metrics]]
 
-### Make the metrics page require a login
-
-1. Use login_required to restrict access to the `metrics` view in `api/views.py`:
-    - Add `@login_required` the metrics function, so it looks like this:
-
-    ```python
-    @login_required
-    def metrics(request):
-        context = {
-            'characters' : Character.objects.order_by('-hit_count')
-        }
-        return render(request, 'api/metrics.html', context)
-    ```
-
-    - You'll also need to import login_required at the top of `api/views.py`:
-
-    ```python
-    from django.contrib.auth.decorators import login_required
-    ```
-
-### Create a login page to redirect to if the user is not logged in
-
-1. Create a new template for the login page, `api/templates/api/login.html`.  The `content` block should look like this:
+1. Add a link to the metrics page from `api/templates/api/khanaas_template.html` by changing the hit-count text to a link:
 
     ```html
-    <h2>{% block "title" %}Sign In{% endblock %}</h2>
-    <form action="{% url "login" %}" method="post">{% csrf_token %}
-        {{ form.as_p }}
-        <input type="hidden" name="next" value="{{ next }}">
-        <p><input type="submit" value="Sign In"></p>
-    </form>
+    <a href="{% url "api:metrics" %}">You are visitor number {{ hit_count }}</a>
     ```
 
-1. Add a url path for the login page in `khanaas/urls.py`:
-    - Note: **not** `api/urls.py`
-
-    ```python
-    url(r'^accounts/', 'django.contrib.auth.views.login', {'template_name': 'api/login.html'}, name="login"),
-    ```
-
-1. Logout from the site.  The easiest way to do this is to go to [[http://localhost:8000/admin]] and click the logout button in the top right corner.
-
-1. Go to [[http://localhost:8000/metrics]] and you should be redirected to a login page.  After logging back in, you should be redirected back to the metrics page.
+1. Go to the kirk page, or your favorite character, and you'll notice the text in the bottom left is now a link to the metrics page.
