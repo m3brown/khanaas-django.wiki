@@ -84,3 +84,5 @@ Now that you have kirk's information available in your database, let's rewrite o
 1. The kirk URL should work the same as it did before, test it out: [[http://localhost:8000/kirk/yourphrasehere]]
     - Once you get kirk working, using the Django admin console to add a page for Spock ([[http://localhost:8000/spock/yourphrasehere]])
       - Image URL for Spock: http://khanaas.com/images/spock.jpg
+
+**Continue to the next activity, where you'll create a page for submitting new character images: [[Step 5: Intro to Django Forms]]**
