@@ -38,7 +38,7 @@ Our last activity is to track how many times the different Character pages have 
     </style>
     ```
 
-***WHY ARE WE DOING STYLES IN TWO PLACES?***
+***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.***
 
 1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
 
