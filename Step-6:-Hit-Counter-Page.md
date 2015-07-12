@@ -3,8 +3,6 @@ Our last activity is to track how many times the different Character pages have 
 - This gives us an opportunity for slightly more sophisticated handling of database records
 - We want the metrics to be available only for administrators
 
-# TODO create base.html template in an earlier activity
-
 ### Create a hit counter for each character
 
 1. Add `hit_count` to the database model by adding this line below the img_url declaration in `api/models.py`:
@@ -22,7 +20,7 @@ Our last activity is to track how many times the different Character pages have 
 
 1. Add the hit counter to our template `api/templates/api/khanaas_template.html`
 
-    - Add the following at the end of the `<body>` section of `api/templates/api/khanaas_template.html`:
+    - Add the following at the end of the `<content>` block of `api/templates/api/khanaas_template.html`:
 
     ```html
     <div id='metrics' style="position: absolute; bottom: 0; padding: 1em;">
@@ -34,11 +32,11 @@ Our last activity is to track how many times the different Character pages have 
 
     ```html
     <style>
-        div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; color: white;}
+        div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; }
     </style>
     ```
 
-1. we want the counter to increment when a page is visited.  We can do that by adding the following lines in `get_character_view` in `api/views.py`:
+1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
 
     ```python
     # increment the hit counter
@@ -66,7 +64,8 @@ Our last activity is to track how many times the different Character pages have 
     url(r'^metrics$', view='metrics', name='metrics'),
     ```
 
-1. Create a new template at `api/templates/api/metrics.html`:
+1. Create a new template at `api/templates/api/metrics.html`
+    - You may find it helpful to use `api/templates/api/create.html` as a reference
     - The `style` block should contain the following:
     ```html
     table, th, td { border: 1px solid black; border-collapse: collapse; text-align: center;}
