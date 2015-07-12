@@ -48,9 +48,10 @@ Wouldn't it be cool if there was a page for users to submit new character images
 
 1. Copy the HTML below for the template file `api/templates/api/create.html`:
 
-    ```html
+    ```HTML+Django
     <html>
         <body>
+            <h2>Create New Character</h2>
             <form action="/create" method="post">
                 {% csrf_token %}
                 <table>
