@@ -5,12 +5,20 @@
 
 ### Create the Django Project
 
-Django provides a convenience command to start a new project.  Let's create a new Django project in the same directory as this git repo.
+1. If you don't already have a terminal window open from the previous step, open a terminal window and `cd` to the `khanaas-django` github repository you created in the previous step.
 
-```shell
-# vagrant ssh
-django-admin startproject khanaas .
-```
+1. SSH into the vagrant box
+
+    ```shell
+    vagrant ssh
+    ```
+
+1. Django provides a convenience command to start a new project.  Let's use it to start a new Django project called `khanaas`
+
+    ```shell
+    # vagrant ssh
+    django-admin startproject khanaas .
+    ```
    - Notice the new file 'manage.py' and a directory called 'khanaas'
 
 ### Configure the Django Project
