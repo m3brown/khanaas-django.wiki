@@ -41,9 +41,14 @@ Our last activity is to track how many times the different Character pages have 
 1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
 
     ```python
-    # increment the hit counter
-    character_obj.hit_count += 1
-    character_obj.save()
+        # increment the hit counter
+        character_obj.hit_count += 1
+        character_obj.save()
+    ```
+1. Add `{{hit_count}}` to the context variable in `api/views.py`:
+
+    ```python
+            'hit_count': character_obj.hit_count,
     ```
 
 1. Try visiting the kirk page, or another character you created, and you'll notice the counter in the bottom left of the page.
