@@ -37,8 +37,6 @@ Our last activity is to track how many times the different Character pages have 
         div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
         ```
 
-***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.*** Good catch on the CSS, fixed
-
 1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
 
     ```python
