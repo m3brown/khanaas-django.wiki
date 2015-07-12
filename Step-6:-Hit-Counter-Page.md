@@ -75,7 +75,7 @@ Our last activity is to track how many times the different Character pages have 
     - You may find it helpful to use `api/templates/api/create.html` as a reference
     - The `style` block should contain the following:
 
-    ```HTML+Django
+    ```css
     table, th, td { border: 1px solid black; border-collapse: collapse; text-align: center;}
     ```
 
