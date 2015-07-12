@@ -55,4 +55,6 @@ In this activity, we're going to implement the API to display a given phrase on 
 
 Congratulations, you've implemented KhanAAS! Try out the api endpoint with your name: [[http://localhost:8000/kirk/yourphrasehere]]
 
+TODO: Free time to implement Spock
+
 **Of course, we're just scratching the surface of what the Django platform offers. Continue on to [[Step 4: Intro to the Django ORM]]**
