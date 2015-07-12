@@ -44,7 +44,7 @@ Our last activity is to track how many times the different Character pages have 
     character_obj.hit_count += 1
     character_obj.save()
     ```
-1. Add `{{hit_count}}` to the context variable in `api/views.py`:
+1. Add `hit_count` to the context variable in `api/views.py`:
 
     ```python
     'hit_count': character_obj.hit_count,
