@@ -37,14 +37,17 @@ Our last activity is to track how many times the different Character pages have 
         div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
         ```
 
-1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
+1. We need to update `get_character_view` in `api/views.py` to utilize our new hit_count field.
+
+  - First, let's make sure the hit count increments when a page is visited.  We can do that by adding the following lines to `get_character_view`:
 
     ```python
     # increment the hit counter
     character_obj.hit_count += 1
     character_obj.save()
     ```
-1. Add `hit_count` to the context variable in `api/views.py`:
+
+1. We also want the number to be passed to the HTML template.  To do so add hit count to the `context` variable in `get_character_view`:
 
     ```python
     'hit_count': character_obj.hit_count,
