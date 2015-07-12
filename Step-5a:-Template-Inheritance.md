@@ -4,7 +4,7 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
 
 1. Create a new template file: `api/templates/api/base.html`
 
-    ```html
+    ```HTML+Django
     <html>
         <head>
             <title>KhanAAS - {% block "title" %}Default Title{% endblock %}</title>
@@ -33,7 +33,7 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
 
 1. Create a new `api/templates/api/khanaas_template.html` with this content:
 
-    ```html
+    ```HTML+Django
     {% extends "api/base.html" %}
 
     {% block "title" %}{{ phrase }}{% endblock %}
