@@ -23,7 +23,7 @@ Our last activity is to track how many times the different Character pages have 
     - Add the following at the end of the `<content>` block of `api/templates/api/khanaas_template.html`:
     
     ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`***
-    ```html
+    ```HTML+Django
     <div id='metrics' style="position: absolute; bottom: 0; padding: 1em; color: white;">
         You are visitor number {{ hit_count }}
     </div>
@@ -32,7 +32,7 @@ Our last activity is to track how many times the different Character pages have 
     - Add these styles to the `<style>` block to make it look decent:
 
     ***SAME THING AS ABOVE.*** 
-    ```html
+    ```HTML+Django
     <style>
         div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; }
     </style>
