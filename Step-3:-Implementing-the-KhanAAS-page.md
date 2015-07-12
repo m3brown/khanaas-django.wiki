@@ -33,9 +33,10 @@ In this activity, we're going to implement the API to display a given phrase on 
         last_char = input_phrase[-1]
         # The context defines the variables used in the template. Our template
         # expects 'img_url' and 'phrase' variables to be provided.
-        context = { 'img_url': 'http://www.khanaas.com/images/kirk.jpg',
-                    'phrase': input_phrase + (last_char * 5)
-                  }
+        context = {
+            'img_url': 'http://www.khanaas.com/images/kirk.jpg',
+            'phrase': input_phrase + (last_char * 5)
+        }
 
         # render() creates an HTTP Response using the template (2nd argument)
         # and the variables provided by the context (3rd argument)
