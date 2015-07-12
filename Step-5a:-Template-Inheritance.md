@@ -57,10 +57,8 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
     ```HTML+Django
     {% extends "api/base.html" %}
 
-    {% block "title" %}Create New Character{% endblock %}
-
     {% block "content" %}
-    <h2>Create New Character</h2>
+    <h2>{% block "title" %}Create New Character{% endblock %}</h2>
     <form action="/create" method="post">
         {% csrf_token %}
         <table>
