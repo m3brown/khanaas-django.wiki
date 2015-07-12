@@ -39,8 +39,8 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
     {% block "title" %}{{ phrase }}{% endblock %}
 
     {% block "style" %}
-            span#message { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left: .2em; font-weight: bold; color: white; font-size: 10em; display: inline-block; white-space: nowrap; }
-            body { background-size: 100%; margin-top:40px; }
+        span#message { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left: .2em; font-weight: bold; color: white; font-size: 10em; display: inline-block; white-space: nowrap; }
+        body { background-size: 100%; margin-top:40px; }
     {% endblock %}
 
     {% block "body_background" %}{{ img_url }}{% endblock %}
