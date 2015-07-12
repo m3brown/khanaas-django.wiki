@@ -57,6 +57,7 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
     {% block "title" %}Create New Character{% endblock %}
 
     {% block "content" %}
+    <h2>Create New Character</h2>
     <form action="/create" method="post">
         {% csrf_token %}
         <table>
