@@ -32,7 +32,7 @@ Our last activity is to track how many times the different Character pages have 
     - Add these styles to the `style` block to make it look decent:
 
     ***SAME THING AS ABOVE.*** 
-    ```HTML+Django
+    ```css
     div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
     ```
 
