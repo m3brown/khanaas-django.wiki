@@ -1,7 +1,11 @@
 In this activity, we're going to implement the API to display a given phrase on top of the Kirk image.  This will involve creating a view and url similar to the hello world page, plus a new feature: html templates.
 
-1. Create a directory for your templates in the api app:
-
+1. Create a directory for your templates in the api app. You should have the following paths: 
+   ```
+   khanaas-django/api/templates
+   khanass-django/api/templates/api
+   ```
+   ***CHANGE***
     ```shell
     vagrant ssh -c 'mkdir api/templates; mkdir api/templates/api'
     ```
