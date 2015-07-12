@@ -2,7 +2,7 @@
 
 1. Vagrant maps the git repo directory as a shared directory on the Linux machine.  As a result, we can run commands on the Linux side, but edit the files with your favorite Mac/Windows tools.
 1. We can login to the virtual machine to run commands by running `vagrant ssh`.
- - Actions below that should be executed on the virtual machine will have a `# vagrant ssh` comment above the command.
+ - Throughout this tutorial, actions that should be executed on the virtual machine will have a `# vagrant ssh` comment above the command.
 
 ### Create the Django Project
 
