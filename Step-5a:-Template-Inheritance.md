@@ -9,17 +9,20 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
         <head>
             <title>KhanAAS - {% block "title" %}Default Title{% endblock %}</title>
 
-            # Normally you'd be importing your global CSS and JS in the base.html
-            # with blocks to add more CSS or JS if a page needs it.  For this example
-            # we're just using <style>
+            {% comment %}
+                Normally you'd use {% block %} to import your global CSS and JS in
+                the base.html header.  For this example we're just using <style>
+            {% endcomment %}
             <style>
                 {% block "style" %}{% endblock %}
             </style>
         </head>
 
         <body background="{% block "body_background" %}{% endblock %}">
-            # Ideally you'd have some standard content in the base.html body, such
-            # as a header/menu before the content, or a footer after the content
+            {% comment %}
+                Ideally you'd have some standard content in the base.html body, such
+                as a header/menu before the content, or a footer after the content
+            {% endcomment %}
             {% block "content" %}This is the body{% endblock %}
         </body>
     </html>
