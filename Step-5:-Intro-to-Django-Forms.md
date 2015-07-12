@@ -3,7 +3,7 @@ Wouldn't it be cool if there was a page for users to submit new character images
 ### Add a Create New Character page
 
 1. First, create a new Django Form in `api/forms.py`:
-
+***MAY HAVE TO TELL THEM TO CREATE THE `forms.py` file***
     ```python
     from django.forms import ModelForm
     from api.models import Character
