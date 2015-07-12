@@ -1,27 +1,26 @@
 In this activity, we're going to implement the API to display a given phrase on top of the Kirk image.  This will involve creating a view and url similar to the hello world page, plus a new feature: html templates.
 
-1. Create a directory for your templates in the api app. You should have the following paths: 
-   ```
-   khanaas-django/api/templates
-   khanass-django/api/templates/api
-   ```
-   ***CHANGE***
+1. Create a directory for your html templates in the api app.
+
     ```shell
-    vagrant ssh -c 'mkdir api/templates; mkdir api/templates/api'
+    vagrant ssh -c 'mkdir -p api/templates/api'
     ```
 
 1. Create an html template by creating `api/templates/api/khanaas_template.html` and add the following code:
 
-    ```html
+    ```HTML+Django
     <html>
-      <head>
-        <title>Khan As A Service (KHANAAS)</title>
-        <meta charset="utf-8">
-        <style> span#message { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left: .2em; font-weight: bold; color: white; font-size: 10em; display: inline-block; white-space: nowrap; } </style>
-      </head>
-      <body background="{{ img_url }}" style="background-size: 100%; margin-top:40px;">
-        <span id="message">{{ phrase }} </span>
-      </body>
+        <head>
+            <title>Khan As A Service (KHANAAS)</title>
+            <meta charset="utf-8">
+            <style>
+                span#message { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left: .2em; font-weight: bold; color: white; font-size: 10em; display: inline-block; white-space: nowrap; }
+                body { background-size: 100%; margin-top: 40px; }
+            </style>
+        </head>
+        <body background="{{ img_url }}">
+            <span id="message">{{ phrase }} </span>
+        </body>
     </html>
     ```
 
