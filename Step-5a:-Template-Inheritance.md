@@ -72,4 +72,4 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
     - We've completely decoupled the business logic from the layout.  For example, if we decided to add a footer to all of our pages, we only have to make a change to `base.html`
     - Note that the title block is defined inside the content block, so the same text can be used for the `<h2>` header here and the `<title>` block in base.html
 
-You're now ready for our last excercise: 
+**You're now ready for our last excercise: [[Step 6: Hit Counter Page]]**
