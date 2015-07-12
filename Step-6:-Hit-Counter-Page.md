@@ -80,6 +80,7 @@ Our last activity is to track how many times the different Character pages have 
     ```
 
     - The `content` block should have this code:
+
     ```HTML+Django
     <h2>{% block "title" %}Metrics{% endblock %}</h2>
 
