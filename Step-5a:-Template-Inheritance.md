@@ -1,0 +1,70 @@
+We've created two templates so far, `khanaas_template.html` and `create.html`.  Both of these templates look like regular html pages, with a few variables thrown in.  This isn't really making good use of the functionality Django Templates offer, so let's refactor the pages to use template inheritance.
+
+### Create a base template to simplify the other templates
+
+1. Create a new template file: `api/templates/api/base.html`
+
+    ```html
+    <html>
+        <head>
+            <title>KhanAAS - {% block "title" %}Default Title{% endblock %}</title>
+
+            # Normally you'd be importing your global CSS and JS in the base.html
+            # with blocks to add more CSS or JS if a page needs it.  For this example
+            # we're just using <style>
+            <style>
+                {% block "style" %}{% endblock %}
+            </style>
+        </head>
+
+        <body background="{% block "body_background" %}{% endblock %}">
+            # Ideally you'd have some standard content in the base.html body, such
+            # as a header/menu before the content, or a footer after the content
+            {% block "content" %}This is the body{% endblock %}
+        </body>
+    </html>
+    ```
+    - This template introduces a new feature called "blocks".  Another template can "extend" this base.html template and replace the content in some, all, or none of the blocks.
+
+1. Backup/move the existing `api/templates/api/khanaas_template.html` to a new file.
+
+1. Create a new `api/templates/api/khanaas_template.html` with this content:
+
+    ```html
+    {% extends "api/base.html" %}
+
+    {% block "title" %}{{ phrase }}{% endblock %}
+
+    {% block "style" %}
+            span#message { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left: .2em; font-weight: bold; color: white; font-size: 10em; display: inline-block; white-space: nowrap; }
+            body { background-size: 100%; margin-top:40px; }
+    {% endblock %}
+
+    {% block "body_background" %}{{ img_url }}{% endblock %}
+
+    {% block "content" %}
+        <span id="message">{{ phrase }} </span>
+    {% endblock %}
+    ```
+    - The first thing you should notice is the top line stated that we're extending `api/base.html`
+    - All of the content on the page has been refactored to fit inside the `{% block %}` elements we defined in the base.html
+
+1. Now let's refactor `api/templates/api/create.html`, which should look like this:
+
+    ```html
+    {% extends "api/base.html" %}
+
+    {% block "title" %}Create New Character{% endblock %}
+
+    {% block "content" %}
+    <form action="/create" method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <input type="submit" value="Submit" />
+    </form>
+    {% endblock %}
+    ```
+    - This was a simpler example than `khanaas_template.html`, and hopefully you see the benefit of using `{% block %}` elements at this point.
+    - We've completely decoupled the business logic from the layout.  For example, if we decided to add a footer to all of our pages, we only have to make a change to `base.html`
