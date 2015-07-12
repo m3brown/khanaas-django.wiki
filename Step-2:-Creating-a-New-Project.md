@@ -54,7 +54,6 @@ Since this project was created from scratch, we need to do some administrative t
         ```shell
         vagrant ssh -c './manage.py dbshell'
         ```
-     - `manage.py dbshell` is effectively shorthand for `psql -U khan -d khanaas`
    - Show a list of the tables in the database: `\dt`
    - Show the list of users in the database: `select * from auth_user;`
    - Type 'Control-D' to exit the postgresql shell
