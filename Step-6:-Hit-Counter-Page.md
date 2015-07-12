@@ -23,18 +23,18 @@ Our last activity is to track how many times the different Character pages have 
     - Add the following to the `content` block of `api/templates/api/khanaas_template.html`:
     
     ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`*** I wanted to provide a little less verbose direction in this step since they should be figuring out how the template system works
-    ```HTML+Django
-    <div id='metrics'>
-        You are visitor number {{ hit_count }}
-    </div>
-    ```
+        ```HTML+Django
+        <div id='metrics'>
+            You are visitor number {{ hit_count }}
+        </div>
+        ```
 
     - Add these styles to the `style` block to make it look decent:
 
     ***SAME THING AS ABOVE.*** 
-    ```css
-    div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
-    ```
+        ```css
+        div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
+        ```
 
 ***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.*** Good catch on the CSS, fixed
 
@@ -75,30 +75,30 @@ Our last activity is to track how many times the different Character pages have 
     - You may find it helpful to use `api/templates/api/create.html` as a reference
     - The `style` block should contain the following:
 
-    ```css
-    table, th, td { border: 1px solid black; border-collapse: collapse; text-align: center;}
-    ```
+        ```css
+        table, th, td { border: 1px solid black; border-collapse: collapse; text-align: center;}
+        ```
 
     - The `content` block should have this code:
 
-    ```HTML+Django
-    <h2>{% block "title" %}Metrics{% endblock %}</h2>
+        ```HTML+Django
+        <h2>{% block "title" %}Metrics{% endblock %}</h2>
 
-    <table>
-        <tr>
-            <th>Hit Count</th>
-            <th>Character</th>
-            <th>Image</th>
-        </tr>
-        {% for character in characters %}
-        <tr>
-            <td id="hits">{{ character.hit_count }}</td>
-            <td id="name">{{ character.name }}</td>
-            <td id="img"><img src="{{ character.img_url }}" style="height: 200px;" /></td>
-        </tr>
-        {% endfor %}
-    </table>
-    ```
+        <table>
+            <tr>
+                <th>Hit Count</th>
+                <th>Character</th>
+                <th>Image</th>
+            </tr>
+            {% for character in characters %}
+            <tr>
+                <td id="hits">{{ character.hit_count }}</td>
+                <td id="name">{{ character.name }}</td>
+                <td id="img"><img src="{{ character.img_url }}" style="height: 200px;" /></td>
+            </tr>
+            {% endfor %}
+        </table>
+        ```
 
 1. You should now be able to view the overview page at [[http://localhost:8000/metrics]]
 
