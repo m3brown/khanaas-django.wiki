@@ -23,7 +23,7 @@ Our last activity is to track how many times the different Character pages have 
     ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`*** I wanted to provide a little less verbose direction in this step since they should be figuring out how the template system works
 
 
-    - Add the following to the `content` block of `api/templates/api/khanaas_template.html`:
+    - Add the following to the `content` block:
     
         ```HTML+Django
         <div id='metrics'>
