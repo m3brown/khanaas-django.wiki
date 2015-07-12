@@ -53,4 +53,6 @@ In this activity, we're going to implement the API to display a given phrase on 
     - `<input_phrase>` is the name of the parameter passed to the kirk_view function
     - `[\w]+` is regex validation for input_phrase, requiring that the value be one or more alphanumeric character
 
-**Congratulations, you've implemented KhanAAS! Try out the api endpoint with your name: [[http://localhost:8000/kirk/yourphrasehere]]**
+Congratulations, you've implemented KhanAAS! Try out the api endpoint with your name: [[http://localhost:8000/kirk/yourphrasehere]]
+
+**Of course, we're just scratching the surface of what the Django platform offers. Continue on to [[Step 4: Intro to the Django ORM]]**
