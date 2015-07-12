@@ -54,7 +54,7 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
 
 1. Now let's refactor `api/templates/api/create.html`, which should look like this:
 
-    ```html
+    ```HTML+Django
     {% extends "api/base.html" %}
 
     {% block "title" %}Create New Character{% endblock %}
