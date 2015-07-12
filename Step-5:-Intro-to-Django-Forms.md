@@ -71,3 +71,5 @@ Wouldn't it be cool if there was a page for users to submit new character images
     ```
 
 You now have a page for creating new Character.  Go find a URL of your favorite image and submit it at [[http://localhost:8000/create]].
+
+**Now that we have several templates, let's refactor them to reduce redundant code: [[Step 5a: Template Inheritance]]**
