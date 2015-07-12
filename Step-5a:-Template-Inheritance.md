@@ -18,8 +18,8 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
         </head>
 
         <body background="{% block "body_background" %}{% endblock %}">
-            # Ideally you'd have some standard content in the base.html body, such
-            # as a header/menu before the content, or a footer after the content
+            Ideally you'd have some standard content in the base.html body, such
+            as a header/menu before the content, or a footer after the content
             {% block "content" %}This is the body{% endblock %}
         </body>
     </html>
