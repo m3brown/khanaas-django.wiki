@@ -1,14 +1,15 @@
 **Before we get started, a few items to note:**
 
 1. Vagrant maps the git repo directory as a shared directory on the Linux machine.  As a result, we can run commands on the Linux side, but edit the files with your favorite Mac/Windows tools.
-2. We can quickly execute commands on the virtual machine using the command `vagrant ssh -c 'command-to-run'`
+2. We can login to the virtual machine to run commands by running `vagrant ssh`.  Actions below that should be executed on the virtual machine will have a `# vagrant ssh` comment above the command.
 
 ### Create the Django Project
 
 Django provides a convenience command to start a new project.  Let's create a new Django project in the same directory as this git repo.
 
 ```shell
-vagrant ssh -c 'django-admin startproject khanaas .'
+# vagrant ssh
+django-admin startproject khanaas .
 ```
    - Notice the new file 'manage.py' and a directory called 'khanaas'
 
@@ -38,21 +39,24 @@ Since this project was created from scratch, we need to do some administrative t
 1. Initialize the standard Django database tables, such as the User table:
 
     ```shell
-    vagrant ssh -c './manage.py migrate'
+    # vagrant ssh
+    ./manage.py migrate
     ```
 
 1. Create a superuser account for yourself:
 
     ```shell
+    # vagrant ssh
     # You will be prompted for a username, email, and password
-    vagrant ssh -c './manage.py createsuperuser'
+    ./manage.py createsuperuser
     ```
 
 1. Let's take a minute to check out the database via postgresql shell
    - Activate the shell
 
         ```shell
-        vagrant ssh -c './manage.py dbshell'
+        # vagrant ssh
+        ./manage.py dbshell
         ```
    - Show a list of the tables in the database: `\dt`
    - Show the list of users in the database: `select * from auth_user;`
@@ -62,12 +66,13 @@ Since this project was created from scratch, we need to do some administrative t
 
 Now that we've configured our Django project, let's start it up and see how it works.
 
-1. Open up a new terminal window and run
+1. Open up a **second** terminal window and run
 
     ```shell
-    vagrant ssh -c './manage.py runserver 0.0.0.0:8000'
+    # vagrant ssh
+    ./manage.py runserver 0.0.0.0:8000
     ```
-   - You can leave this running in the separate terminal for the remainder of the project.  Note that if a syntax error crashes the process, you may have to re-run it.
+   - Leave this running in the separate terminal for the remainder of the project.  Note that if a syntax error crashes this process, you can hit <up-arrow> then <enter> to restart it.
 1. Test the app on your local computer by visiting [[http://localhost:8000]]
 1. View the admin interface by visiting [[http://localhost:8000/admin]]
    - Notice you can view **and edit** records in the database
@@ -80,7 +85,8 @@ We can't really have a tutorial without creating a 'hello world' page...
 
 1. Create a new django app called 'api':
     ```shell
-    vagrant ssh -c './manage.py startapp api'
+    # vagrant ssh
+    ./manage.py startapp api
     ```
 
 1. Enable the api app by adjusting a couple files:
