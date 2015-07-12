@@ -111,3 +111,5 @@ Our last activity is to track how many times the different Character pages have 
     ```
 
 1. Go to the kirk page, or your favorite character, and you'll notice the text in the bottom left is now a link to the metrics page.
+
+Congratulations, you're done!  If you find any issues, or you have suggestions for improvement, please create a [Github Issue](https://github.com/m3brown/khanaas-django/issues).
