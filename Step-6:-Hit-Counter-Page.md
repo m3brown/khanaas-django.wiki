@@ -40,7 +40,7 @@ Our last activity is to track how many times the different Character pages have 
     </style>
     ```
 
-1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
+1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py` before `    return render(request, 'api/khanaas_template.html', context)`:
 
     ```python
     # increment the hit counter
