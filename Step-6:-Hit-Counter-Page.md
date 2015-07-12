@@ -22,7 +22,7 @@ Our last activity is to track how many times the different Character pages have 
 
     - Add the following to the `content` block of `api/templates/api/khanaas_template.html`:
     
-    ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`*** ***I wanted to provide a little less verbose direction in this step since they should be figuring out how the template system works***
+    ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`*** I wanted to provide a little less verbose direction in this step since they should be figuring out how the template system works
     ```HTML+Django
     <div id='metrics'>
         You are visitor number {{ hit_count }}
@@ -33,22 +33,22 @@ Our last activity is to track how many times the different Character pages have 
 
     ***SAME THING AS ABOVE.*** 
     ```HTML+Django
-        div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
+    div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
     ```
 
-***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.*** *** Good catch on the CSS, fixed***
+***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.*** Good catch on the CSS, fixed
 
 1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
 
     ```python
-        # increment the hit counter
-        character_obj.hit_count += 1
-        character_obj.save()
+    # increment the hit counter
+    character_obj.hit_count += 1
+    character_obj.save()
     ```
 1. Add `{{hit_count}}` to the context variable in `api/views.py`:
 
     ```python
-            'hit_count': character_obj.hit_count,
+    'hit_count': character_obj.hit_count,
     ```
 
 1. Try visiting the kirk page, or another character you created, and you'll notice the counter in the bottom left of the page.
