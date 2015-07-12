@@ -21,7 +21,7 @@ Our last activity is to track how many times the different Character pages have 
 1. Add the hit counter to our template `api/templates/api/khanaas_template.html`
 
     - Add the following at the end of the `<content>` block of `api/templates/api/khanaas_template.html`:
-
+    ***Was not easy to understand where the end of the `<content>` block was***
     ```html
     <div id='metrics' style="position: absolute; bottom: 0; padding: 1em;">
         You are visitor number {{ hit_count }}
