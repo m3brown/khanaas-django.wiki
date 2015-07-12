@@ -20,25 +20,23 @@ Our last activity is to track how many times the different Character pages have 
 
 1. Add the hit counter to our template `api/templates/api/khanaas_template.html`
 
-    - Add the following at the end of the `<content>` block of `api/templates/api/khanaas_template.html`:
+    - Add the following to the `content` block of `api/templates/api/khanaas_template.html`:
     
-    ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`***
+    ***Was not easy to understand where the end of the `<content>` block was. Maybe say add this to the `{% block"content" %}`*** ***I wanted to provide a little less verbose direction in this step since they should be figuring out how the template system works***
     ```HTML+Django
-    <div id='metrics' style="position: absolute; bottom: 0; padding: 1em; color: white;">
+    <div id='metrics'>
         You are visitor number {{ hit_count }}
     </div>
     ```
 
-    - Add these styles to the `<style>` block to make it look decent:
+    - Add these styles to the `style` block to make it look decent:
 
     ***SAME THING AS ABOVE.*** 
     ```HTML+Django
-    <style>
-        div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; }
-    </style>
+        div#metrics { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding: 1em; position: absolute; bottom: 0; color: white}
     ```
 
-***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.***
+***WHY ARE WE DOING STYLES IN TWO PLACES? I WAS CONFUSED BY THESE LAST STEPS. LETS TALK ABOUT THEM.*** *** Good catch on the CSS, fixed***
 
 1. We want the counter to increment when a page is visited.  We can do that by adding the following lines to `get_character_view` in `api/views.py`:
 
@@ -76,12 +74,13 @@ Our last activity is to track how many times the different Character pages have 
 1. Create a new template at `api/templates/api/metrics.html`
     - You may find it helpful to use `api/templates/api/create.html` as a reference
     - The `style` block should contain the following:
-    ```html
+
+    ```HTML+Django
     table, th, td { border: 1px solid black; border-collapse: collapse; text-align: center;}
     ```
 
     - The `content` block should have this code:
-    ```html
+    ```HTML+Django
     <h2>{% block "title" %}Metrics{% endblock %}</h2>
 
     <table>
@@ -104,7 +103,7 @@ Our last activity is to track how many times the different Character pages have 
 
 1. Add a link to the metrics page from `api/templates/api/khanaas_template.html` by changing the hit-count text to a link:
 
-    ```html
+    ```HTML+Django
     <a href="{% url "api:metrics" %}">You are visitor number {{ hit_count }}</a>
     ```
 
