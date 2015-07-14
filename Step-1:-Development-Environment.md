@@ -12,6 +12,6 @@ Refer to the [README](https://github.com/m3brown/khanaas-django/blob/master/READ
     vagrant box add --name khanaas-django /path/to/file/khanaas-django.box
     ```
  - Modify the `Vagrantfile` in this repo so that `config.vm.box = "khanaas-django"`
- - Continue with step 3 of the README instructions (`vagrant up`)
+ - Continue with step 3 of the [README](https://github.com/m3brown/khanaas-django/blob/master/README.md) instructions (`vagrant up`)
 
 **When `vagrant up` is complete, you're ready to start [[Step 2: Creating a New Project]].**
