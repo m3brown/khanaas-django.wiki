@@ -72,4 +72,39 @@ Wouldn't it be cool if there was a page for users to submit new character images
 
 You now have a page for creating new Character.  Go find a URL of your favorite image and submit it at [[http://localhost:8000/create]].
 
-**Now that we have several templates, let's refactor them to reduce redundant code: [[Step 5a: Template Inheritance]]**
+### Create a test to validate the Create Character functionality
+
+Up to this point, we haven't written any tests for this project.  Let's write a test to verify the form works as we expect.
+
+1. Add the following content to `api/tests.py`:
+
+    ```python
+    from api.models import Character
+
+    class ViewTest(TestCase):
+
+        def test_create_character_view(self):
+            self.assertEqual(Character.objects.count(), 0)
+
+            # Run the view function via POST
+            resp = self.client.post('/create', {'name': 'testname', 'img_url': 'www.test.com/test.jpg'})
+
+            # Verify the page redirected to the new character's page
+            self.assertEqual(resp['location'], 'http://testserver/testname/thanks')
+
+            # Verify the character was created as expected
+            self.assertEqual(Character.objects.count(), 1)
+            test_character = Character.objects.first()
+            self.assertEqual(test_character.name, 'testname')
+            self.assertEqual(test_character.img_url, 'www.test.com/test.jpg')
+            self.assertEqual(test_character.hit_count, 0)
+    ```
+
+1. Run the test and verify it passes
+
+    ```shell
+    # vagrant ssh
+    ./manage.py test
+    ```
+
+**We have several templates, but they aren't using Django's awesome template inheritance.  Let's refactor our templates to reduce redundant code: [[Step 5a: Template Inheritance]]**
