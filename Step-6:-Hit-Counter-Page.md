@@ -14,8 +14,9 @@ Our last activity is to track how many times the different Character pages have 
 1. Activate the new DB changes on our database
 
     ```shell
-    vagrant ssh -c './manage.py makemigrations api'
-    vagrant ssh -c './manage.py migrate'
+    #vagrant ssh
+    ./manage.py makemigrations api
+    ./manage.py migrate
     ```
 
 1. Add the hit counter to our template `api/templates/api/khanaas_template.html`
