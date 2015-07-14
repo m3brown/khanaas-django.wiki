@@ -76,6 +76,12 @@ Our last activity is to track how many times the different Character pages have 
         self.assertEqual(Character.objects.first().hit_count, 2)
     ```
 
+1. Run the tests and make sure they pass
+
+    ```python
+    ./manage.py test
+    ```
+
 #### Test Challenge
 
 Create a test that, given two Character objects, ensures the hit_counter increments only for the Character that is visited
