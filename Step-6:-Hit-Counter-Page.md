@@ -55,6 +55,31 @@ Our last activity is to track how many times the different Character pages have 
 
 1. Try visiting the kirk page, or another character you created, and you'll notice the counter in the bottom left of the page.
 
+
+### Create a test for the hitcounter.
+
+1. Add the following to the `ViewTest` class in `api/tests.py`
+
+    ```python
+    def test_hitcount(self):
+        new_char = Character()
+        new_char.name = 'name'
+        new_char.img_url = 'url.jpg'
+        new_char.save()
+
+        self.assertEqual(Character.objects.first().hit_count, 0)
+
+        resp = self.client.get('/name/test')
+        self.assertEqual(Character.objects.first().hit_count, 1)
+
+        resp = self.client.get('/name/test')
+        self.assertEqual(Character.objects.first().hit_count, 2)
+    ```
+
+#### Test Challenge
+
+Create a test that, given two Character objects, ensures the hit_counter increments only for the Character that is visited
+
 ### Create a review page
 
 1. Add the following to `api/views.py`:
