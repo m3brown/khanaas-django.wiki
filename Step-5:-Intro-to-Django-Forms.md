@@ -74,7 +74,7 @@ You now have a page for creating new Character.  Go find a URL of your favorite 
 
 ### Create a test to validate the Create Character functionality
 
-Up to this point, we haven't written any tests for this project.  Let's write a test to verify the form works as we expect.
+Up to this point, we haven't written any tests for this project.  Let's write a test to verify the create page works as we expect.
 
 1. Add the following content to `api/tests.py`:
 
