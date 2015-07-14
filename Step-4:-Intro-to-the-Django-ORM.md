@@ -22,18 +22,26 @@ Django has a very easy to use [ORM](https://en.wikipedia.org/wiki/Object-relatio
 1. Generate a definition for the changes required to create the new database model, called a '[migration](https://docs.djangoproject.com/en/1.8/topics/migrations/)':
 
     ```shell
-    vagrant ssh -c './manage.py makemigrations api'
+    #vagrant ssh
+    ./manage.py makemigrations api
     ```
     - Notice a new folder was created: `khanaas/migrations`, which contains the generated file `0001_intial.py`
 
 1. Apply the migration on the database:
 
     ```shell
-    vagrant ssh -c './manage.py migrate'
+    #vagrant ssh
+    ./manage.py migrate
     ```
 
     - If you login to the database, you will see there is an api_character table:
-        - Login to the database shell: `vagrant ssh -c './manage.py dbshell'`
+        - Login to the database shell: 
+
+        ```
+        #vagrant ssh 
+        ./manage.py dbshell
+        ```
+
         - In the psql prompt, run `\dt` to list the tables, notice the `api_character` table is listed
 
 1. Even though the table was created in the database, the Character table is NOT listed in [[http://localhost:8000/admin]]
