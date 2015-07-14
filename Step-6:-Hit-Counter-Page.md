@@ -78,7 +78,8 @@ Our last activity is to track how many times the different Character pages have 
 
 1. Run the tests and make sure they pass
 
-    ```python
+    ```shell
+    # vagrant ssh
     ./manage.py test
     ```
 
