@@ -69,7 +69,7 @@ Since this project was created from scratch, we need to do some administrative t
         ```
    - Show a list of the tables in the database: `\dt`
    - Show the list of users in the database: `select * from auth_user;`
-   - Type 'Control-D' to exit the postgresql shell
+   - Type `\q` to exit the postgresql shell
 
 ### Run the Django webserver
 
