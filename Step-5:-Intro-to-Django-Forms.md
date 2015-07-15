@@ -2,7 +2,13 @@ Wouldn't it be cool if there was a page for users to submit new character images
 
 ### Add a Create New Character page
 
-1. First, create a new file, `api/forms.py`, with the following content:
+1. First, add the URL path for our create page to `api/urls.py`:
+
+    ```python
+    url(r'^create$', 'create_character_view'),
+    ```
+
+1. Next, create a new file, `api/forms.py`, with the following content:
 
     ```python
     from django.forms import ModelForm
@@ -46,7 +52,7 @@ Wouldn't it be cool if there was a page for users to submit new character images
         return render(request, 'api/create.html', {'form': form})
     ```
 
-1. Copy the HTML below for the template file `api/templates/api/create.html`:
+1. Lastly, copy the HTML below for the template file `api/templates/api/create.html`:
 
     ```HTML+Django
     <html>
@@ -63,12 +69,6 @@ Wouldn't it be cool if there was a page for users to submit new character images
     </html>
     ```
     - Note: Integrating a nice CSS style (e.g. Bootstrap) is not hard, but we kept things minimal for this demo.
-
-1. Lastly, Add the URL path for our create page to `api/urls.py`:
-
-    ```python
-    url(r'^create$', 'create_character_view'),
-    ```
 
 You now have a page for creating new Character.  Go find a URL of your favorite image and submit it at [[http://localhost:8000/create]].
 
