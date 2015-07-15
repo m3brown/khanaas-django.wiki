@@ -25,7 +25,7 @@ Django has a very easy to use [ORM](https://en.wikipedia.org/wiki/Object-relatio
     #vagrant ssh
     ./manage.py makemigrations api
     ```
-    - Notice a new folder was created: `khanaas/migrations`, which contains the generated file `khanaas/migrations/0001_intial.py`
+    - Notice a new folder was created: `api/migrations`, which contains the generated file `api/migrations/0001_intial.py`
 
 1. Apply the migration on the database:
 
