@@ -46,7 +46,7 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
     {% block "body_background" %}{{ img_url }}{% endblock %}
 
     {% block "content" %}
-        <span id="message">{{ phrase }} </span>
+        <span id="message">{{ phrase|upper }} </span>
     {% endblock %}
     ```
     - The first thing you should notice is the top line stated that we're extending `api/base.html`
