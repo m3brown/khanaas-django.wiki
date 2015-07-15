@@ -59,6 +59,13 @@ Django has a very easy to use [ORM](https://en.wikipedia.org/wiki/Object-relatio
 
 Now that you have kirk's information available in your database, let's rewrite our code to utilize that data source.
 
+1. In 'api/urls.py', comment out the URL path for `kirk_view` and replace with the following for our new `character_view`:
+
+    ```python
+    # The new URL has two regex variables to catch: 'input_character' and 'input_phrase'
+    url(r'^(?P<input_character>[\w]+)/(?P<input_phrase>[\w]+)$', 'get_character_view'),
+    ```
+
 1. Add a generic implementation of kirk_view() to 'api/views.py':
 
     ```python
@@ -80,13 +87,6 @@ Now that you have kirk's information available in your database, let's rewrite o
         }
 
         return render(request, 'api/khanaas_template.html', context)
-    ```
-
-1. In 'api/urls.py', comment out the URL path for `kirk_view` and replace with the following for our new `character_view`:
-
-    ```python
-    # The new URL has two regex variables to catch: 'input_character' and 'input_phrase'
-    url(r'^(?P<input_character>[\w]+)/(?P<input_phrase>[\w]+)$', 'get_character_view'),
     ```
 
 1. The kirk URL should work the same as it did before, test it out: [[http://localhost:8000/kirk/yourphrasehere]]
