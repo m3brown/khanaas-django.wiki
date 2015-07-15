@@ -47,7 +47,7 @@ In this activity, we're going to implement the API to display a given phrase on 
             </style>
         </head>
         <body background="{{ img_url }}">
-            <span id="message">{{ phrase }} </span>
+            <span id="message">{{ phrase|upper }} </span>
         </body>
     </html>
     ```
