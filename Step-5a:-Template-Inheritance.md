@@ -52,7 +52,7 @@ We've created two templates so far, `khanaas_template.html` and `create.html`.  
     - The first thing you should notice is the top line stated that we're extending `api/base.html`
     - All of the content on the page has been refactored to fit inside the `{% block %}` elements we defined in the base.html
 
-1. Now let's refactor `api/templates/api/create.html`, which should look like this:
+1. Now let's backup and refactor `api/templates/api/create.html`, which should look like this:
 
     ```HTML+Django
     {% extends "api/base.html" %}
