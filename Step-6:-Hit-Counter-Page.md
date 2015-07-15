@@ -88,6 +88,14 @@ Create a test that, given two Character objects, ensures the hit_counter increme
 
 ### Create a review page
 
+The last activity is to create a "review" page where we can see all the characters, sorted by view count.
+
+1. Add the following to `api/urls.py`:
+
+    ```python
+    url(r'^metrics$', view='metrics', name='metrics'),
+    ```
+
 1. Add the following to `api/views.py`:
 
     ```python
@@ -96,12 +104,6 @@ Create a test that, given two Character objects, ensures the hit_counter increme
             'characters' : Character.objects.order_by('-hit_count')
         }
         return render(request, 'api/metrics.html', context)
-    ```
-
-1. Add the following to `api/urls.py`:
-
-    ```python
-    url(r'^metrics$', view='metrics', name='metrics'),
     ```
 
 1. Create a new template at `api/templates/api/metrics.html`
