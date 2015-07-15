@@ -18,6 +18,7 @@ Our last activity is to track how many times the different Character pages have 
     ./manage.py makemigrations api
     ./manage.py migrate
     ```
+    - Take a look at the new migration file `api/migrations/0002_character_hit_count.py`, which defines the database changes required to update from the previous table layout.
 
 1. Add the hit counter to our template `api/templates/api/khanaas_template.html`
 
