@@ -97,7 +97,6 @@ Up to this point, we haven't written any tests for this project.  Let's write a 
             test_character = Character.objects.first()
             self.assertEqual(test_character.name, 'testname')
             self.assertEqual(test_character.img_url, 'www.test.com/test.jpg')
-            self.assertEqual(test_character.hit_count, 0)
     ```
 
 1. Run the test and verify it passes
