@@ -106,15 +106,7 @@ We can't really have a tutorial without creating a 'hello world' page...
        url(r'^', include('api.urls', namespace='api')),
        ```
 
-1. Define the 'hello world' page by adding the following to `api/views.py`:
-
-    ```python
-    from django.http import HttpResponse # Put this at the top of the file
-    def hello_world_view(request):
-       return HttpResponse("Hello, world, this is khan aas")
-    ```
-
-1. Create a path to the new view by creating `api/urls.py` with the following content:
+1. Create a path to our hello world by creating `api/urls.py` with the following content:
 
     ```python
     from django.conf.urls import patterns, url
@@ -122,6 +114,14 @@ We can't really have a tutorial without creating a 'hello world' page...
     urlpatterns = patterns('api.views',
                            url(r'^hello$', 'hello_world_view'),
                           )
+    ```
+
+1. Implement the `hello_world_view` page referenced above by adding the following to `api/views.py`:
+
+    ```python
+    from django.http import HttpResponse # Put this at the top of the file
+    def hello_world_view(request):
+       return HttpResponse("Hello, world!")
     ```
 
 1. View the page at [[http://localhost:8000/hello]]
