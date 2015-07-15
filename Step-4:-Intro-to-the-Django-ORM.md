@@ -83,7 +83,7 @@ Now that you have kirk's information available in your database, let's rewrite o
         context = {
             # Tweak the input phrase by repeating the last character
             'phrase' : input_phrase + (last_char * 5),
-            'img_url': character_obj.img_url
+            'img_url': character_obj.img_url,
         }
 
         return render(request, 'api/khanaas_template.html', context)
